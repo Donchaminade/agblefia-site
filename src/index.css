@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Manjari";
+  src: url("/fonts/Manjari-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Manjari";
+  src: url("/fonts/Manjari-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Charte AGBLEFIA (thème de l'application) : aplats uniquement. */
+@theme {
+  --font-sans: "Manjari", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-brand: #01b071;
+  --color-brand-dark: #008a58;
+  --color-brand-deep: #00734a;
+  --color-brand-soft: #e6f7f0;
+  --color-accent: #f3b12b;
+  --color-accent-soft: #fff5dd;
+  --color-accent-ink: #8a5a00;
+
+  --color-ink: #14201b;
+  --color-body: #4a5551;
+  --color-muted: #5f6b66;
+  --color-line: #e5eae7;
+  --color-surface: #f5f7f6;
+
+  --color-danger: #e5484d;
+  --color-danger-soft: #fdecec;
+  --color-warning: #e08a00;
+  --color-warning-soft: #fff4e0;
+  --color-info: #2f80ed;
+  --color-info-soft: #eaf2fd;
+
+  --radius-card: 20px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--color-brand-soft);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-deep);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.container-x {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+@media (min-width: 768px) {
+  .container-x {
+    padding-inline: 32px;
+  }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand-deep);
+  white-space: nowrap;
+}
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+}
+
+details.faq > summary {
+  list-style: none;
+}
+details.faq > summary::-webkit-details-marker {
+  display: none;
+}
+details.faq[open] .faq-icon {
+  transform: rotate(180deg);
+}
+.faq-icon {
+  transition: transform 0.2s ease;
+}
+
+@media (max-width: 420px) {
+  .eyebrow-wrap {
+    white-space: normal;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .faq-icon {
+    transition: none;
+  }
+}
