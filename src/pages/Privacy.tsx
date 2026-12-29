@@ -1,12 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { CONTACT_EMAIL } from "../components/Footer";
-
-const link = "font-bold text-brand-deep underline underline-offset-2";
-
 export default function Privacy() {
   return (
-    <div className="bg-surface pb-20 pt-[108px] lg:pt-[132px]">
+    <div className="bg-surface pb-20 pt-[92px] lg:pt-[132px]">
       <main className="container-x">
         <article className="mx-auto max-w-[760px]">
           <Link to="/" className="inline-flex items-center gap-2 text-[15px] font-bold text-brand-deep hover:text-ink">
@@ -26,11 +22,7 @@ export default function Privacy() {
               <h2>1. Qui nous sommes</h2>
               <p className="mt-3">
                 AGBLEFIA est une application mobile destinée aux agriculteurs (météo locale, conseils agricoles, suivi de
-                campagnes, conseiller vocal). Contact :{" "}
-                <a className={link} href={`mailto:${CONTACT_EMAIL}`}>
-                  {CONTACT_EMAIL}
-                </a>
-                .
+                campagnes, conseiller vocal). Pour toute question, contactez l'éditeur, Glorious Conception, via l'application.
               </p>
             </section>
 
@@ -104,15 +96,15 @@ export default function Privacy() {
               <h2>6. Sécurité</h2>
               <p className="mt-3">
                 Communication HTTPS, jeton d'accès, stockage sécurisé sur l'appareil. Aucune sécurité n'est absolue ;
-                signalez tout incident à l'adresse de contact ci-dessus.
+                signalez tout incident à l'éditeur, Glorious Conception, via l'application.
               </p>
             </section>
 
             <section className="rounded-[16px] border border-line bg-white p-6">
               <h2>7. Vos droits</h2>
               <p className="mt-3">
-                Vous pouvez demander l'accès, la rectification ou la suppression de vos données (depuis le profil ou par
-                e-mail). Vous pouvez retirer les permissions localisation / micro / notifications dans les réglages
+                Vous pouvez demander l'accès, la rectification ou la suppression de vos données (depuis le profil ou
+                auprès de l'éditeur, Glorious Conception, via l'application). Vous pouvez retirer les permissions localisation / micro / notifications dans les réglages
                 Android.
               </p>
             </section>

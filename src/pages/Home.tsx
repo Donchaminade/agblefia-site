@@ -9,8 +9,6 @@ import {
   ChevronDown,
   CloudSun,
   Languages,
-  Mail,
-  MapPin,
   Mic,
   Smartphone,
   Sprout,
@@ -18,7 +16,11 @@ import {
 } from "lucide-react";
 import { Reveal, SectionHeading, staggerParent, useCardVariants } from "../components/Reveal";
 import { AdviceScreen, AdvisorScreen, CampaignScreen, Phone, WeatherScreen } from "../components/Phones";
-import { CONTACT_EMAIL } from "../components/Footer";
+import { WeatherSection } from "../components/WeatherSection";
+import { Gallery } from "../components/Gallery";
+import { CropCalendar } from "../components/CropCalendar";
+import { AudioPlayer, UnavailableAudio } from "../components/AudioDemo";
+import { WaitlistForm } from "../components/WaitlistForm";
 
 const FEATURES = [
   {
@@ -145,28 +147,28 @@ function Hero() {
   });
 
   return (
-    <section id="accueil" className="relative overflow-hidden bg-white pb-16 pt-[104px] sm:pb-20 lg:pb-28 lg:pt-[148px]">
-      <div className="container-x grid items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+    <section id="accueil" className="relative overflow-hidden bg-white pb-12 pt-[88px] sm:pb-16 sm:pt-[104px] lg:pb-28 lg:pt-[148px]">
+      <div className="container-x grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
         <div className="min-w-0 max-w-xl">
           <motion.p {...item(0)} className="eyebrow eyebrow-wrap">
             Application mobile · Togo
           </motion.p>
           <motion.h1
             {...item(1)}
-            className="mt-5 text-[40px] font-bold leading-[1.05] tracking-[-0.025em] text-ink sm:text-[54px] lg:text-[62px]"
+            className="mt-4 text-[34px] font-bold leading-[1.06] tracking-[-0.025em] text-ink sm:text-[50px] lg:mt-5 lg:text-[62px]"
           >
             La météo de votre champ, et les bons{" "}
             <span className="relative inline-block text-brand-deep">
               conseils
-              <span className="absolute -bottom-1 left-0 h-[6px] w-full rounded-full bg-accent sm:h-[7px]" aria-hidden="true" />
+              <span className="absolute -bottom-1 left-0 h-[5px] w-full rounded-full bg-accent sm:h-[7px]" aria-hidden="true" />
             </span>
             .
           </motion.h1>
-          <motion.p {...item(2)} className="mt-7 text-[18px] leading-relaxed text-body sm:text-[19px]">
-            AGBLEFIA réunit les prévisions et les alertes météo de votre lieu, des conseils agricoles adaptés à vos
-            cultures, le suivi de vos campagnes et un conseiller à qui parler en français, en éwé ou en kabiyè.
+          <motion.p {...item(2)} className="mt-5 text-[16px] leading-relaxed text-body sm:mt-7 sm:text-[19px]">
+            Prévisions et alertes météo de votre lieu, conseils agricoles adaptés à vos cultures, suivi de vos campagnes
+            et un conseiller en français, en éwé ou en kabiyè.
           </motion.p>
-          <motion.div {...item(3)} className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <motion.div {...item(3)} className="mt-6 flex flex-col gap-[10px] sm:mt-8 sm:flex-row sm:items-center sm:gap-3">
             <a
               href="#telecharger"
               className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand-deep px-6 py-[14px] text-[16px] font-bold text-white transition-colors hover:bg-ink"
@@ -175,16 +177,16 @@ function Hero() {
               Bientôt sur Google Play
             </a>
             <a
-              href="#fonctionnalites"
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line bg-white px-6 py-[14px] text-[16px] font-bold text-ink transition-colors hover:border-ink"
+              href="#meteo"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line bg-white px-6 py-[13px] text-[16px] font-bold text-ink transition-colors hover:border-ink"
             >
-              Découvrir l'application
+              Voir la météo en direct
               <ArrowRight size={18} aria-hidden="true" />
             </a>
           </motion.div>
-          <motion.ul {...item(4)} className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-[15px] text-body">
+          <motion.ul {...item(4)} className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-[14px] text-body sm:mt-8 sm:gap-x-5 sm:text-[15px]">
             {["Français, éwé, kabiyè", "Conseils hors ligne", "Inscription par SMS"].map((t) => (
-              <li key={t} className="inline-flex items-center gap-2 whitespace-nowrap">
+              <li key={t} className="inline-flex items-center gap-[6px] whitespace-nowrap">
                 <Check size={16} className="text-brand-dark" aria-hidden="true" />
                 {t}
               </li>
@@ -196,25 +198,20 @@ function Hero() {
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: reduce ? 0 : 0.2 }}
-          className="relative mx-auto mt-4 w-full min-w-0 max-w-[520px] pt-6 sm:pt-8 md:pt-10 lg:mt-0 lg:max-w-none lg:pt-0"
+          className="relative mx-auto w-full min-w-0 max-w-[460px] lg:max-w-none"
         >
-          <div className="relative ml-auto w-[78%]">
-          <div className="relative aspect-[4/5] overflow-hidden rounded-[28px] bg-surface sm:rounded-[32px]">
+          {/* Photo entièrement visible, téléphone posé devant, sans débordement. */}
+          <div className="relative ml-[26%] aspect-[4/5] overflow-hidden rounded-[22px] bg-surface sm:rounded-[28px] lg:ml-auto lg:w-[76%] lg:rounded-[32px]">
             <img
-              src="/img/champ-coucher-soleil.webp"
-              alt="Champ cultivé au coucher du soleil"
-              width={900}
-              height={1512}
-              className="h-full w-full object-cover"
+              src="/img/semis-au-togo.webp"
+              alt="Deux agriculteurs sèment à la main sur une parcelle labourée en billons, au Togo"
+              width={820}
+              height={1093}
+              className="h-full w-full object-cover object-[50%_60%]"
               fetchPriority="high"
             />
           </div>
-          <div className="absolute right-3 top-4 hidden items-center gap-2 rounded-full border border-line bg-white px-3 py-2 text-[13px] font-bold text-ink sm:inline-flex">
-            <MapPin size={15} className="text-brand-dark" aria-hidden="true" />
-            GPS ou ville du Togo
-          </div>
-          </div>
-          <div className="absolute -bottom-2 left-0 w-[58%] sm:-bottom-4">
+          <div className="absolute bottom-4 left-0 w-[50%] max-w-[230px] sm:max-w-[250px] lg:bottom-6 lg:max-w-[280px]">
             <Phone label="Aperçu de l'écran Météo de l'application AGBLEFIA">
               <WeatherScreen />
             </Phone>
@@ -228,7 +225,7 @@ function Hero() {
 function Features() {
   const card = useCardVariants();
   return (
-    <section id="fonctionnalites" aria-labelledby="titre-fonctionnalites" className="bg-surface py-20 sm:py-24 lg:py-28">
+    <section id="fonctionnalites" aria-labelledby="titre-fonctionnalites" className="bg-surface py-16 sm:py-24 lg:py-28">
       <div className="container-x">
         <SectionHeading
           id="titre-fonctionnalites"
@@ -237,8 +234,39 @@ function Features() {
           accent="votre saison"
           text="Une seule application pour la météo, les conseils, les campagnes et vos questions au quotidien."
         />
+        <Reveal className="mt-8 grid grid-cols-2 gap-2 sm:mt-12 sm:gap-3 lg:grid-cols-3">
+          {[
+            {
+              src: "/img/champ-de-mais.webp",
+              alt: "Agriculteur marchant dans un champ de maïs",
+              label: "Météo et conseils pour vos champs",
+            },
+            {
+              src: "/img/recolte-igname.webp",
+              alt: "Femme récoltant des ignames dans une exploitation rurale",
+              label: "Suivi de vos cultures",
+            },
+            {
+              src: "/img/champs-agou-togo.webp",
+              alt: "Champs cultivés au pied des collines boisées d'Agou, au Togo",
+              label: "Partout au Togo",
+            },
+          ].map((ph, i) => (
+            <figure
+              key={ph.src}
+              className={`relative m-0 overflow-hidden rounded-[16px] border border-line bg-white sm:rounded-[20px] ${
+                i === 2 ? "col-span-2 aspect-[2/1] lg:col-span-1 lg:aspect-[4/3]" : "aspect-[4/3]"
+              }`}
+            >
+              <img src={ph.src} alt={ph.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+              <figcaption className="absolute bottom-2 left-2 max-w-[calc(100%-16px)] truncate rounded-full bg-white px-[10px] py-1 text-[12px] font-bold text-ink sm:bottom-3 sm:left-3 sm:text-[13px]">
+                {ph.label}
+              </figcaption>
+            </figure>
+          ))}
+        </Reveal>
         <motion.ul
-          className="mt-12 grid gap-4 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3 lg:gap-5"
+          className="mt-4 grid gap-3 sm:mt-5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-5"
           variants={staggerParent}
           initial="hidden"
           whileInView="show"
@@ -332,9 +360,9 @@ function LanguagesSection() {
   const [active, setActive] = useState(0);
   const lang = LANGUAGES[active];
   return (
-    <section id="langues" aria-labelledby="titre-langues" className="bg-white py-20 sm:py-24 lg:py-28">
-      <div className="container-x grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <div>
+    <section id="langues" aria-labelledby="titre-langues" className="bg-white py-16 sm:py-24 lg:py-28">
+      <div className="container-x grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+        <div className="min-w-0">
           <SectionHeading
             align="left"
             id="titre-langues"
@@ -361,7 +389,7 @@ function LanguagesSection() {
           </Reveal>
         </div>
 
-        <Reveal delay={0.1} className="rounded-[24px] border border-line bg-surface p-5 sm:p-8">
+        <Reveal delay={0.1} className="min-w-0 rounded-[24px] border border-line bg-surface p-4 sm:p-8">
           <div role="tablist" aria-label="Langue du conseiller" className="flex gap-1 rounded-full border border-line bg-white p-1">
             {LANGUAGES.map((l, i) => (
               <button
@@ -372,7 +400,7 @@ function LanguagesSection() {
                 aria-selected={active === i}
                 aria-controls="panneau-langue"
                 onClick={() => setActive(i)}
-                className={`flex-1 whitespace-nowrap rounded-full px-3 py-[10px] text-[15px] font-bold transition-colors ${
+                className={`flex-1 whitespace-nowrap rounded-full px-2 py-[10px] text-[15px] font-bold transition-colors sm:px-3 ${
                   active === i ? "bg-brand-deep text-white" : "text-body hover:text-ink"
                 }`}
               >
@@ -394,6 +422,13 @@ function LanguagesSection() {
               « {lang.greeting} »
             </p>
             <p className="mt-4 text-[14px] text-muted">Message d'accueil du conseiller dans l'application.</p>
+            <div className="mt-4">
+              {active === 0 ? (
+                <AudioPlayer src="/audio/conseiller-fr.mp3" label="message d'accueil du conseiller en français" />
+              ) : (
+                <UnavailableAudio />
+              )}
+            </div>
           </div>
         </Reveal>
       </div>
@@ -449,18 +484,18 @@ function Faq() {
 
 function DownloadCta() {
   return (
-    <section id="telecharger" aria-labelledby="titre-telechargement" className="bg-white pb-20 sm:pb-24">
+    <section id="telecharger" aria-labelledby="titre-telechargement" className="bg-white py-16 sm:py-24">
       <div className="container-x">
-        <Reveal className="grid items-center gap-8 rounded-[28px] bg-brand-deep px-6 py-12 text-white sm:px-12 lg:grid-cols-[1.3fr_0.7fr] lg:px-16 lg:py-16">
+        <Reveal className="grid items-center gap-8 rounded-[24px] bg-brand-deep px-5 py-10 text-white sm:rounded-[28px] sm:px-12 lg:grid-cols-[1.3fr_0.7fr] lg:px-16 lg:py-16">
           <div>
             <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-[13px] font-bold uppercase tracking-[0.08em] text-accent">
               Android
             </span>
-            <h2 id="titre-telechargement" className="mt-5 text-[32px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[42px]">
+            <h2 id="titre-telechargement" className="mt-5 text-[30px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[42px]">
               AGBLEFIA arrive bientôt sur <span className="text-accent">Google Play</span>
             </h2>
-            <p className="mt-4 max-w-xl text-[17px] leading-relaxed text-white/85">
-              La météo de votre champ, vos conseils et vos campagnes, dans votre poche. Une question ? Écrivez-nous.
+            <p className="mt-4 max-w-xl text-[16px] leading-relaxed text-white/85 sm:text-[17px]">
+              La météo de votre champ, vos conseils et vos campagnes, dans votre poche.
             </p>
           </div>
           <div className="flex flex-col gap-3 lg:items-end">
@@ -472,11 +507,10 @@ function DownloadCta() {
               Bientôt sur Google Play
             </span>
             <a
-              href={`mailto:${CONTACT_EMAIL}`}
+              href="#prevenir"
               className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/30 px-6 py-[14px] text-[16px] font-bold text-white transition-colors hover:border-white"
             >
-              <Mail size={18} aria-hidden="true" />
-              Nous écrire
+              Me prévenir à la sortie
             </a>
           </div>
         </Reveal>
@@ -490,11 +524,15 @@ export default function Home() {
     <>
       <Hero />
       <Features />
+      <WeatherSection />
+      <Gallery />
       <Preview />
       <HowItWorks />
+      <CropCalendar />
       <LanguagesSection />
       <Crops />
       <Faq />
+      <WaitlistForm />
       <DownloadCta />
     </>
   );

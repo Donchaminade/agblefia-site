@@ -4,7 +4,8 @@ import { Menu, X } from "lucide-react";
 
 export const NAV_LINKS = [
   { href: "/#fonctionnalites", label: "Fonctionnalités" },
-  { href: "/#apercu", label: "Aperçu" },
+  { href: "/#meteo", label: "Météo" },
+  { href: "/#calendrier", label: "Calendrier" },
   { href: "/#comment-ca-marche", label: "Comment ça marche" },
   { href: "/#langues", label: "Langues" },
   { href: "/#faq", label: "FAQ" },
