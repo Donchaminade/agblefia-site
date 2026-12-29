@@ -305,8 +305,8 @@ function Preview() {
           text="Des écrans simples, pensés pour être lus facilement sur le terrain."
         />
       </div>
-      <div className="mt-12 lg:mt-16">
-        <ul className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:px-8 lg:mx-auto lg:grid lg:max-w-[1200px] lg:grid-cols-4 lg:gap-6 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
+      <div className="phone-carousel mt-12 lg:mt-16">
+        <ul className="relative flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:px-8 lg:mx-auto lg:grid lg:max-w-[1200px] lg:grid-cols-4 lg:gap-6 lg:overflow-visible [&::-webkit-scrollbar]:hidden">
           {screens.map((s, i) => (
             <Reveal as="li" key={s.label} delay={i * 0.08} className="w-[260px] shrink-0 snap-center sm:w-[280px] lg:w-auto">
               <Phone label={`Aperçu de l'écran ${s.label}`}>{s.node}</Phone>

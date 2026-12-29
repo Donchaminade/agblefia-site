@@ -57,7 +57,56 @@ body {
   font-weight: 400;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: clip;
+}
+
+html,
+body,
+#root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@supports (overflow-x: clip) {
+  html,
+  body,
+  #root {
+    overflow-x: clip;
+  }
+}
+
+.carousel-clip {
+  overflow-x: hidden;
+}
+
+@supports (overflow-x: clip) {
+  .carousel-clip {
+    overflow-x: clip;
+  }
+}
+
+.phone-carousel {
+  position: relative;
+}
+
+@media (max-width: 1023px) {
+  .phone-carousel {
+    overflow-x: hidden;
+  }
+
+  @supports (overflow-x: clip) {
+    .phone-carousel {
+      overflow-x: clip;
+    }
+  }
+}
+
+#contenu {
+  overflow-wrap: break-word;
+}
+
+select,
+input {
+  max-width: 100%;
 }
 
 ::selection {
