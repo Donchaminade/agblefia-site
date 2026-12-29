@@ -244,7 +244,7 @@ function Features() {
             {
               src: "/img/recolte-igname.webp",
               alt: "Femme récoltant des ignames dans une exploitation rurale",
-              label: "Récolte de l'igname",
+              label: "Récolte d'igname",
             },
             {
               src: "/img/champs-agou-togo.webp",

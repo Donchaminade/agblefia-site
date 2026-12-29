@@ -36,6 +36,7 @@ export function WeatherSection() {
   const [locating, setLocating] = useState(false);
   const [geoMsg, setGeoMsg] = useState<string | null>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const locateGen = useRef(0);
 
   const load = useCallback(async (t: Target) => {
     abortRef.current?.abort();
@@ -63,13 +64,16 @@ export function WeatherSection() {
       setGeoMsg("La géolocalisation n'est pas disponible sur ce navigateur. Choisissez une ville.");
       return;
     }
+    const gen = ++locateGen.current;
     setLocating(true);
     navigator.geolocation.getCurrentPosition(
       (pos) => {
+        if (gen !== locateGen.current) return;
         setLocating(false);
         setTarget({ name: "Ma position", lat: pos.coords.latitude, lon: pos.coords.longitude, gps: true });
       },
       (err) => {
+        if (gen !== locateGen.current) return;
         setLocating(false);
         setGeoMsg(
           err.code === err.PERMISSION_DENIED
@@ -89,6 +93,7 @@ export function WeatherSection() {
       temp: data.hourly.temperature_2m[s + i],
       prob: data.hourly.precipitation_probability[s + i] ?? 0,
       code: data.hourly.weather_code[s + i],
+      isDay: data.hourly.is_day[s + i],
     }));
   }, [data]);
 
@@ -122,6 +127,8 @@ export function WeatherSection() {
                   onChange={(e) => {
                     const c = CITIES.find((x) => x.name === e.target.value);
                     if (c) {
+                      locateGen.current += 1;
+                      setLocating(false);
                       setGeoMsg(null);
                       setTarget({ ...c });
                     }
@@ -253,7 +260,7 @@ export function WeatherSection() {
                           className="flex w-[68px] shrink-0 snap-start flex-col items-center rounded-[14px] border border-line bg-white py-3"
                         >
                           <span className="whitespace-nowrap text-[13px] text-muted">{i === 0 ? "Maint." : fmtHour(h.t)}</span>
-                          <WeatherIcon code={h.code} size={22} className="my-2 text-brand-dark" />
+                          <WeatherIcon code={h.code} isDay={h.isDay} size={22} className="my-2 text-brand-dark" />
                           <span className="text-[16px] font-bold text-ink">{Math.round(h.temp)}°</span>
                           <span className="mt-1 text-[12px] text-body">{h.prob} %</span>
                         </li>

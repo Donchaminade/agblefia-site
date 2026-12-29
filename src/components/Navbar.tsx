@@ -59,7 +59,7 @@ export function Navbar() {
               <li key={l.href}>
                 <a
                   href={l.href}
-                  className="whitespace-nowrap rounded-full px-[14px] py-2 text-[15px] font-bold text-body transition-colors hover:bg-surface hover:text-ink"
+                  className="whitespace-nowrap rounded-full px-2 py-2 text-[15px] font-bold text-body transition-colors hover:bg-surface hover:text-ink xl:px-[14px]"
                 >
                   {l.label}
                 </a>
