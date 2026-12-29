@@ -241,14 +241,14 @@ export function CropCalendar() {
                     {d ? (
                       <div className="mt-3 space-y-3 md:mt-0">
                         <div>
-                          <p className="mb-2 text-[14px] text-body md:sr-only">
+                          <p className="mb-2 text-[14px] text-body md:hidden">
                             <span className="font-bold text-brand-deep">Semis</span> : {periodText(d.sowing)}
                           </p>
                           <MonthChips periods={d.sowing} kind="sow" />
                           <MonthGrid periods={d.sowing} kind="sow" />
                         </div>
                         <div>
-                          <p className="mb-2 text-[14px] text-body md:sr-only">
+                          <p className="mb-2 text-[14px] text-body md:hidden">
                             <span className="font-bold text-accent-ink">Récolte</span> : {periodText(d.harvest)}
                           </p>
                           <MonthChips periods={d.harvest} kind="harvest" />

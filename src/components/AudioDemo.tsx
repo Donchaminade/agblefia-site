@@ -19,19 +19,22 @@ export function AudioPlayer({ src, label }: { src: string; label: string }) {
     const a = ref.current;
     if (!a) return;
     const onTime = () => setTime(a.currentTime);
-    const onMeta = () => setDuration(a.duration);
+    const onMeta = () => {
+      if (Number.isFinite(a.duration)) setDuration(a.duration);
+    };
     const onEnd = () => setPlaying(false);
     a.addEventListener("timeupdate", onTime);
     a.addEventListener("loadedmetadata", onMeta);
     a.addEventListener("durationchange", onMeta);
     a.addEventListener("ended", onEnd);
+    if (a.readyState >= HTMLMediaElement.HAVE_METADATA) onMeta();
     return () => {
       a.removeEventListener("timeupdate", onTime);
       a.removeEventListener("loadedmetadata", onMeta);
       a.removeEventListener("durationchange", onMeta);
       a.removeEventListener("ended", onEnd);
     };
-  }, []);
+  }, [src]);
 
   const toggle = () => {
     const a = ref.current;

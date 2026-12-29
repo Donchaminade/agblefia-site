@@ -114,7 +114,7 @@ export function WaitlistForm() {
                   id="wl-contact"
                   name="contact"
                   type="text"
-                  inputMode="email"
+                  inputMode="text"
                   autoComplete="tel"
                   placeholder="+228 90 00 00 00 ou nom@exemple.com"
                   value={contact}
@@ -151,7 +151,7 @@ export function WaitlistForm() {
               </div>
               <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
                 <label htmlFor="wl-site">Ne pas remplir</label>
-                <input id="wl-site" name="website" type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
+                <input id="wl-site" name="agblefia_hp" type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
               </div>
               <button
                 type="submit"
