@@ -17,7 +17,7 @@ export function Reveal({ children, className, delay = 0, as = "div" }: RevealPro
       className={className}
       initial={reduce ? { opacity: 0 } : { opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
+      viewport={{ once: true, amount: "some", margin: "0px 0px -40px 0px" }}
       transition={{ duration: 0.5, ease: "easeOut", delay: reduce ? 0 : delay }}
     >
       {children}
