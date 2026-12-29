@@ -239,12 +239,12 @@ function Features() {
             {
               src: "/img/champ-de-mais.webp",
               alt: "Agriculteur marchant dans un champ de maïs",
-              label: "Météo et conseils pour vos champs",
+              label: "Champs de maïs",
             },
             {
               src: "/img/recolte-igname.webp",
               alt: "Femme récoltant des ignames dans une exploitation rurale",
-              label: "Suivi de vos cultures",
+              label: "Récolte de l'igname",
             },
             {
               src: "/img/champs-agou-togo.webp",
