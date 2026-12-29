@@ -17,13 +17,13 @@ import {
 } from "lucide-react";
 
 /** Cadre de téléphone dessiné en code, rempli avec le contenu réel des écrans de l'application. */
-export function Phone({ children, label, className = "" }: { children: ReactNode; label: string; className?: string }) {
+export function Phone({ children, label, className = "", compact = false }: { children: ReactNode; label: string; className?: string; compact?: boolean }) {
   return (
     <figure className={`m-0 ${className}`} aria-label={label}>
-      <div className="@container relative mx-auto w-full max-w-[290px] rounded-[42px] border border-line bg-ink p-[9px] shadow-[0_24px_48px_-28px_rgba(20,32,27,0.35)]">
-        <div className="relative aspect-[9/19] overflow-hidden rounded-[34px] bg-surface">
-          <div className="absolute left-1/2 top-[9px] z-20 h-[18px] w-[72px] -translate-x-1/2 rounded-full bg-ink" aria-hidden="true" />
-          <div className="flex h-full flex-col pt-[34px] text-ink" aria-hidden="true">
+      <div className={`@container relative mx-auto w-full max-w-[290px] border border-line bg-ink shadow-[0_24px_48px_-28px_rgba(20,32,27,0.35)] ${compact ? "rounded-[28px] p-[6px] sm:rounded-[42px] sm:p-[9px]" : "rounded-[42px] p-[9px]"}`}>
+        <div className={`relative overflow-hidden bg-surface ${compact ? "rounded-[22px] sm:aspect-[9/19] sm:rounded-[34px]" : "aspect-[9/19] rounded-[34px]"}`}>
+          <div className={`absolute left-1/2 z-20 -translate-x-1/2 rounded-full bg-ink ${compact ? "top-[6px] h-[12px] w-[48px] sm:top-[9px] sm:h-[18px] sm:w-[72px]" : "top-[9px] h-[18px] w-[72px]"}`} aria-hidden="true" />
+          <div className={`flex h-full flex-col text-ink ${compact ? "pt-[24px] sm:pt-[34px]" : "pt-[34px]"}`} aria-hidden="true">
             {children}
           </div>
         </div>
@@ -33,7 +33,7 @@ export function Phone({ children, label, className = "" }: { children: ReactNode
   );
 }
 
-function TabBar({ active }: { active: "Météo" | "Campagnes" | "Conseiller" | "Conseils" | "Profil" }) {
+function TabBar({ active, compact = false }: { active: "Météo" | "Campagnes" | "Conseiller" | "Conseils" | "Profil"; compact?: boolean }) {
   const tabs = [
     { label: "Météo", Icon: Sun },
     { label: "Campagnes", Icon: Sprout },
@@ -42,7 +42,7 @@ function TabBar({ active }: { active: "Météo" | "Campagnes" | "Conseiller" | "
     { label: "Profil", Icon: User },
   ] as const;
   return (
-    <div className="mt-auto grid grid-cols-5 border-t border-line bg-white px-1 pb-3 pt-2">
+    <div className={`mt-auto grid grid-cols-5 border-t border-line bg-white px-1 ${compact ? "py-[5px] sm:pb-3 sm:pt-2" : "pb-3 pt-2"}`}>
       {tabs.map(({ label, Icon }) => {
         const on = label === active;
         return (
@@ -58,7 +58,66 @@ function TabBar({ active }: { active: "Météo" | "Campagnes" | "Conseiller" | "
   );
 }
 
-export function WeatherScreen() {
+function CompactWeatherScreen() {
+  const stats = [
+    { label: "Humidité", value: "68 %" },
+    { label: "Vent", value: "12 km/h" },
+    { label: "Pluie", value: "20 %" },
+  ];
+  const hours = [
+    { h: "14 h", Icon: Sun },
+    { h: "15 h", Icon: CloudRain },
+    { h: "16 h", Icon: CloudRain },
+  ];
+  return (
+    <div className="px-2 pb-2 sm:hidden">
+      <div className="flex items-center justify-between gap-1">
+        <p className="whitespace-nowrap text-[12px] font-bold leading-tight">Bonjour 👋</p>
+        <span className="inline-flex shrink-0 items-center gap-[2px] whitespace-nowrap rounded-full border border-line bg-white px-[5px] py-[3px] text-[9.5px] font-bold leading-none">
+          <MapPin size={9} className="shrink-0 text-brand-dark" />
+          Kpalimé
+        </span>
+      </div>
+
+      <div className="mt-2 rounded-[14px] bg-brand-deep px-2 py-2 text-white">
+        <div className="flex items-center justify-between gap-1">
+          <div className="flex min-w-0 items-baseline gap-[6px] whitespace-nowrap">
+            <p className="text-[30px] font-bold leading-none">29°</p>
+            <p className="text-[10px] text-white/90">32° / 23°</p>
+          </div>
+          <Sun size={23} strokeWidth={1.6} className="shrink-0 text-accent" />
+        </div>
+        <div className="mt-2 grid grid-cols-[1fr_1.2fr_0.85fr] border-t border-white/20 pt-[6px] text-center">
+          {stats.map(({ label, value }) => (
+            <div key={label} className="min-w-0 whitespace-nowrap">
+              <p className="text-[8.5px] leading-tight text-white/80">{label}</p>
+              <p className="mt-[1px] text-[10px] font-bold leading-tight">{value}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-2 flex items-center gap-[6px] rounded-[12px] border border-line bg-warning-soft px-2 py-[6px]">
+        <Bell size={12} className="shrink-0 text-warning" />
+        <div className="min-w-0">
+          <p className="text-[10px] font-bold leading-tight">Alertes météo</p>
+          <p className="mt-[1px] text-[9px] leading-tight text-body">Fortes pluies demain</p>
+        </div>
+      </div>
+
+      <div className="mt-2 grid grid-cols-3 gap-1">
+        {hours.map(({ h, Icon }) => (
+          <div key={h} className="flex items-center justify-center gap-1 whitespace-nowrap rounded-[10px] border border-line bg-white py-[5px] text-[9px] leading-none">
+            <span className="text-muted">{h}</span>
+            <Icon size={12} className="shrink-0 text-brand-dark" />
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function WeatherScreen({ compact = false }: { compact?: boolean }) {
   const hours = [
     { h: "Maint.", Icon: Sun, r: "10 %" },
     { h: "14 h", Icon: Sun, r: "10 %" },
@@ -74,7 +133,8 @@ export function WeatherScreen() {
   ];
   return (
     <>
-      <div className="flex-1 overflow-hidden px-[14px]">
+      {compact && <CompactWeatherScreen />}
+      <div className={`flex-1 overflow-hidden px-[14px] ${compact ? "hidden sm:block" : ""}`}>
         <div className="flex items-start justify-between gap-2">
           <div>
             <p className="whitespace-nowrap text-[15px] font-bold leading-tight @max-[225px]:text-[13px]">Bonjour 👋</p>

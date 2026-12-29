@@ -147,15 +147,15 @@ function Hero() {
   });
 
   return (
-    <section id="accueil" className="relative overflow-hidden bg-white pb-12 pt-[88px] sm:pb-16 sm:pt-[104px] lg:pb-28 lg:pt-[148px]">
-      <div className="container-x grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
+    <section id="accueil" className="relative overflow-hidden bg-white pb-10 pt-[80px] sm:pb-16 sm:pt-[104px] lg:pb-28 lg:pt-[148px]">
+      <div className="container-x grid items-center gap-6 sm:gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
         <div className="min-w-0 max-w-xl">
           <motion.p {...item(0)} className="eyebrow eyebrow-wrap">
             Application mobile · Togo
           </motion.p>
           <motion.h1
             {...item(1)}
-            className="mt-4 text-[34px] font-bold leading-[1.06] tracking-[-0.025em] text-ink sm:text-[50px] lg:mt-5 lg:text-[62px]"
+            className="mt-3 text-[32px] font-bold leading-[1.06] tracking-[-0.025em] text-ink sm:mt-4 sm:text-[50px] lg:mt-5 lg:text-[62px]"
           >
             La météo de votre champ, et les bons{" "}
             <span className="relative inline-block text-brand-deep">
@@ -164,27 +164,27 @@ function Hero() {
             </span>
             .
           </motion.h1>
-          <motion.p {...item(2)} className="mt-5 text-[16px] leading-relaxed text-body sm:mt-7 sm:text-[19px]">
-            Prévisions et alertes météo de votre lieu, conseils agricoles adaptés à vos cultures, suivi de vos campagnes
-            et un conseiller en français, en éwé ou en kabiyè.
+          <motion.p {...item(2)} className="mt-4 text-[15px] leading-[1.45] text-body sm:mt-7 sm:text-[19px] sm:leading-relaxed">
+            <span className="sm:hidden">Météo de votre lieu, conseils adaptés à vos cultures et suivi de vos campagnes, en français, en éwé ou en kabiyè.</span>
+            <span className="hidden sm:inline">Prévisions et alertes météo de votre lieu, conseils agricoles adaptés à vos cultures, suivi de vos campagnes et un conseiller en français, en éwé ou en kabiyè.</span>
           </motion.p>
-          <motion.div {...item(3)} className="mt-6 flex flex-col gap-[10px] sm:mt-8 sm:flex-row sm:items-center sm:gap-3">
+          <motion.div {...item(3)} className="mt-4 grid grid-cols-1 gap-2 min-[350px]:grid-cols-[1.03fr_1fr] sm:mt-8 sm:flex sm:items-center sm:gap-3">
             <a
               href="#telecharger"
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand-deep px-6 py-[14px] text-[16px] font-bold text-white transition-colors hover:bg-ink"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand-deep px-[6px] py-[12px] text-[13px] font-bold text-white sm:px-6 sm:py-[14px] sm:text-[16px] transition-colors hover:bg-ink"
             >
-              <Smartphone size={18} aria-hidden="true" />
+              <Smartphone size={18} className="hidden sm:block" aria-hidden="true" />
               Bientôt sur Google Play
             </a>
             <a
               href="#meteo"
-              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line bg-white px-6 py-[13px] text-[16px] font-bold text-ink transition-colors hover:border-ink"
+              className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border border-line bg-white px-[6px] py-[11px] text-[13px] font-bold text-ink sm:px-6 sm:py-[13px] sm:text-[16px] transition-colors hover:border-ink"
             >
               Voir la météo en direct
-              <ArrowRight size={18} aria-hidden="true" />
+              <ArrowRight size={18} className="hidden sm:block" aria-hidden="true" />
             </a>
           </motion.div>
-          <motion.ul {...item(4)} className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-[14px] text-body sm:mt-8 sm:gap-x-5 sm:text-[15px]">
+          <motion.ul {...item(4)} className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[14px] text-body sm:mt-8 sm:gap-x-5 sm:text-[15px]">
             {["Français, éwé, kabiyè", "Conseils hors ligne", "Inscription par SMS"].map((t) => (
               <li key={t} className="inline-flex items-center gap-[6px] whitespace-nowrap">
                 <Check size={16} className="text-brand-dark" aria-hidden="true" />
@@ -198,10 +198,10 @@ function Hero() {
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: "easeOut", delay: reduce ? 0 : 0.2 }}
-          className="relative mx-auto w-full min-w-0 max-w-[460px] lg:max-w-none"
+          className="relative mx-auto w-full min-w-0 max-w-[460px] sm:pt-12 lg:max-w-none lg:pt-0"
         >
           {/* Photo entièrement visible, téléphone posé devant, sans débordement. */}
-          <div className="relative ml-[26%] aspect-[4/5] overflow-hidden rounded-[22px] bg-surface sm:rounded-[28px] lg:ml-auto lg:w-[76%] lg:rounded-[32px]">
+          <div className="absolute bottom-0 left-[28%] right-0 top-5 overflow-hidden rounded-[22px] bg-surface sm:relative sm:inset-auto sm:ml-[26%] sm:aspect-[4/5] sm:rounded-[28px] lg:ml-auto lg:w-[76%] lg:rounded-[32px]">
             <img
               src="/img/semis-au-togo.webp"
               alt="Deux agriculteurs sèment à la main sur une parcelle labourée en billons, au Togo"
@@ -211,9 +211,9 @@ function Hero() {
               fetchPriority="high"
             />
           </div>
-          <div className="absolute bottom-4 left-0 w-[50%] max-w-[230px] sm:max-w-[250px] lg:bottom-6 lg:max-w-[280px]">
-            <Phone label="Aperçu de l'écran Météo de l'application AGBLEFIA">
-              <WeatherScreen />
+          <div className="relative mb-3 w-[57%] min-w-[176px] max-w-[210px] sm:absolute sm:min-w-0 sm:bottom-4 sm:left-0 sm:mb-0 sm:w-[50%] sm:max-w-[250px] lg:bottom-6 lg:max-w-[280px]">
+            <Phone compact label="Aperçu de l'écran Météo de l'application AGBLEFIA">
+              <WeatherScreen compact />
             </Phone>
           </div>
         </motion.div>
