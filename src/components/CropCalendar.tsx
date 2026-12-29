@@ -122,7 +122,7 @@ function MonthChips({ periods, kind }: { periods: Period[]; kind: "sow" | "harve
         return (
           <li
             key={m}
-            className={`flex h-9 items-center justify-center rounded-[10px] border text-[13px] ${
+            className={`relative flex h-9 items-center justify-center rounded-[10px] border text-[13px] ${
               on
                 ? kind === "sow"
                   ? "border-brand-deep bg-brand-deep font-bold text-white"
@@ -168,7 +168,7 @@ export function CropCalendar() {
   const list = CROPS.filter((c) => crop === "Toutes" || c.name === crop);
 
   return (
-    <section id="calendrier" aria-labelledby="titre-calendrier" className="bg-surface py-16 sm:py-24 lg:py-28">
+    <section id="calendrier" aria-labelledby="titre-calendrier" className="break-words bg-surface py-16 sm:py-24 lg:py-28">
       <div className="container-x">
         <SectionHeading
           id="titre-calendrier"
@@ -198,7 +198,8 @@ export function CropCalendar() {
             </div>
             <p className="mt-3 px-1 text-[14px] text-body">{zoneInfo.detail}</p>
 
-            <div className="-mx-3 mt-4 flex gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:-mx-6 sm:px-6 [&::-webkit-scrollbar]:hidden" role="group" aria-label="Filtrer par culture">
+            <div className="carousel-clip -mx-3 mt-4 sm:-mx-6">
+            <div className="relative flex gap-2 overflow-x-auto px-3 pb-1 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden" role="group" aria-label="Filtrer par culture">
               {["Toutes", ...CROPS.map((c) => c.name)].map((c) => (
                 <button
                   key={c}
@@ -212,6 +213,7 @@ export function CropCalendar() {
                   {c}
                 </button>
               ))}
+            </div>
             </div>
 
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 px-1 text-[14px] text-body">
@@ -271,7 +273,7 @@ export function CropCalendar() {
               Périodes indicatives : elles varient selon la variété, la localité et l'installation des pluies. Le mil et le coton ne
               figurent pas ici, faute de calendrier suffisamment précis par zone.
             </p>
-            <p className="mt-2 px-1 text-[13px] leading-relaxed text-muted">
+            <p className="mt-2 px-1 text-[13px] leading-relaxed text-muted [overflow-wrap:anywhere]">
               Sources : FAO Crop Calendar (Togo, par zone agro-écologique) ; GEOGLAM Crop Monitor, calendriers sous-nationaux (2026) ;
               ICAT, fiches techniques « Bien cultiver le sorgho », « Bien cultiver et conserver le maïs » et « Bien produire et conserver
               l'igname » ; Ministère de l'Agriculture du Togo, « Bien produire de l'arachide au Togo » et « Bien produire et conserver le

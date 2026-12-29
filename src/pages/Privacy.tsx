@@ -14,7 +14,7 @@ export default function Privacy() {
           </h1>
           <p className="mt-4 text-[15px] text-body">
             Dernière mise à jour : 6 décembre 2026 · Éditeur : Glorious Conception · Application Android :{" "}
-            <code className="rounded bg-white px-[6px] py-[2px] text-[14px]">com.gloriousconception.agblefia</code>
+            <code className="rounded bg-white [overflow-wrap:anywhere] px-[6px] py-[2px] text-[14px]">com.gloriousconception.agblefia</code>
           </p>
 
           <div className="mt-8 space-y-4 text-[16px] leading-relaxed text-body [&_h2]:text-[20px] [&_h2]:font-bold [&_h2]:text-ink [&_li]:mt-2 [&_strong]:text-ink [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-6">

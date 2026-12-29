@@ -19,7 +19,7 @@ import {
 /** Cadre de téléphone dessiné en code, rempli avec le contenu réel des écrans de l'application. */
 export function Phone({ children, label, className = "", compact = false }: { children: ReactNode; label: string; className?: string; compact?: boolean }) {
   return (
-    <figure className={`m-0 ${className}`} aria-label={label}>
+    <figure className={`relative m-0 ${className}`} aria-label={label}>
       <div className={`@container relative mx-auto w-full max-w-[290px] border border-line bg-ink shadow-[0_24px_48px_-28px_rgba(20,32,27,0.35)] ${compact ? "rounded-[28px] p-[6px] sm:rounded-[42px] sm:p-[9px]" : "rounded-[42px] p-[9px]"}`}>
         <div className={`relative overflow-hidden bg-surface ${compact ? "rounded-[22px] sm:aspect-[9/19] sm:rounded-[34px]" : "aspect-[9/19] rounded-[34px]"}`}>
           <div className={`absolute left-1/2 z-20 -translate-x-1/2 rounded-full bg-ink ${compact ? "top-[6px] h-[12px] w-[48px] sm:top-[9px] sm:h-[18px] sm:w-[72px]" : "top-[9px] h-[18px] w-[72px]"}`} aria-hidden="true" />
@@ -28,7 +28,7 @@ export function Phone({ children, label, className = "", compact = false }: { ch
           </div>
         </div>
       </div>
-      <figcaption className="sr-only">{label}</figcaption>
+      <figcaption className="sr-only left-0 top-0">{label}</figcaption>
     </figure>
   );
 }

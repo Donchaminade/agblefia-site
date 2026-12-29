@@ -253,7 +253,8 @@ export function WeatherSection() {
 
                   <div className="min-w-0 rounded-[20px] border border-line bg-white p-4 sm:p-6 lg:col-span-2">
                     <p className="text-[16px] font-bold text-ink">Prochaines heures</p>
-                    <ul className="-mx-4 mt-3 flex snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:-mx-6 sm:px-6 [&::-webkit-scrollbar]:hidden">
+                    <div className="carousel-clip -mx-4 mt-3 sm:-mx-6">
+                    <ul className="relative flex snap-x gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:px-6 [&::-webkit-scrollbar]:hidden">
                       {hours.map((h, i) => (
                         <li
                           key={h.t}
@@ -266,6 +267,7 @@ export function WeatherSection() {
                         </li>
                       ))}
                     </ul>
+                    </div>
                   </div>
 
                   <div className="rounded-[20px] border border-line bg-white px-4 sm:px-6 lg:col-span-2">

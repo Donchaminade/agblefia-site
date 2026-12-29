@@ -149,7 +149,7 @@ export function WaitlistForm() {
                   <option value="Autre">Autre</option>
                 </select>
               </div>
-              <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+              <div className="pointer-events-none sr-only left-0 top-0" aria-hidden="true">
                 <label htmlFor="wl-site">Ne pas remplir</label>
                 <input id="wl-site" name="agblefia_hp" type="text" tabIndex={-1} autoComplete="off" value={trap} onChange={(e) => setTrap(e.target.value)} />
               </div>
